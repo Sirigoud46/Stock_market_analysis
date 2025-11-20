@@ -1,0 +1,41 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Simulate stock prices
+stock_prices = np.random.rand(1000) * 100
+
+# Calculate moving average
+window_size = 20
+moving_average = np.convolve(stock_prices, np.ones(window_size)/window_size, mode='valid')
+
+print("Moving Average Mean:", moving_average.mean())
+print("Moving Average std:", moving_average.std())
+
+# Create visualization
+fig, axes = plt.subplots(2, 1, figsize=(12, 8))
+
+# Plot 1: Stock prices and moving average
+axes[0].plot(stock_prices, label='Stock Price', alpha=0.7, linewidth=1)
+axes[0].plot(range(window_size-1, len(stock_prices)), moving_average, label='Moving Average', color='red', linewidth=2)
+axes[0].set_title('Stock Prices with Moving Average', fontsize=14, fontweight='bold')
+axes[0].set_xlabel('Days')
+axes[0].set_ylabel('Price ($)')
+axes[0].legend()
+axes[0].grid(True, alpha=0.3)
+
+# Plot 2: Moving average statistics
+axes[1].hist(moving_average, bins=30, color='skyblue', edgecolor='black', alpha=0.7)
+axes[1].axvline(moving_average.mean(), color='red', linestyle='--', linewidth=2, label=f'Mean: {moving_average.mean():.2f}')
+axes[1].axvline(moving_average.mean() + moving_average.std(), color='green', linestyle='--', linewidth=1.5, label=f'+1 Std: {moving_average.mean() + moving_average.std():.2f}')
+axes[1].axvline(moving_average.mean() - moving_average.std(), color='green', linestyle='--', linewidth=1.5, label=f'-1 Std: {moving_average.mean() - moving_average.std():.2f}')
+axes[1].set_title('Moving Average Distribution', fontsize=14, fontweight='bold')
+axes[1].set_xlabel('Price ($)')
+axes[1].set_ylabel('Frequency')
+axes[1].legend()
+axes[1].grid(True, alpha=0.3, axis='y')
+
+plt.tight_layout()
+plt.savefig('stock_analysis.png', dpi=300, bbox_inches='tight')
+plt.show()
+
+print("\nVisualization saved as 'stock_analysis.png'")
